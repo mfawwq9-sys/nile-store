@@ -1,7 +1,8 @@
 // ============================================================
-// إعدادات التنزيل — عدّل هنا فقط عند صدور إصدار جديد
-// غيّر رقم الإصدار ورابط التنزيل والحجم، وكل أزرار الصفحة
-// ونصوص الإصدار حتتحدّث تلقائياً من المكان ده.
+// إعدادات التنزيل
+// الصفحة تجلب أحدث إصدار معتمد من كتالوج Supabase العام عند فتحها.
+// القيم التالية fallback فقط لو تعذر الجلب، فلا حاجة لتعديلها مع كل إصدار.
+// مفتاح anon مفتاح عام مخصص لقراءة الكتالوج بسياسات RLS، وليس سراً.
 // ============================================================
 window.NILESTORE = {
   version: "v2.8",
@@ -9,4 +10,7 @@ window.NILESTORE = {
     "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v2.8.apk",
   size: "حوالي 1.8 ميغابايت",
   minAndroid: "أندرويد 7.0 فأحدث",
+  supabaseUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR3ZHRnbmd5aHBjZHN4dHJidGhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODAzNzgsImV4cCI6MjExMzg1NjM3OH0.6dKSHzqwwWsYAX1-5JBPkzIjWErM4aYYjvtp7SefQu8",
+  packageName: "com.budi.dokkanna",
 };
