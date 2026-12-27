@@ -8,17 +8,20 @@
 <meta name="theme-color" content="#022a48">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<!-- عند ربط نطاق نهائي: استبدل قيمة og:image و og:url بالرابط الكامل للصفحة -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SD">
 <meta property="og:site_name" content="نيل ستور NileStore">
 <meta property="og:title" content="نيل ستور NileStore — متجر التطبيقات والألعاب العربية">
 <meta property="og:description" content="تطبيقات وألعاب عربية خفيفة بأحجام واضحة، تنزيل وتثبيت مباشر، ونشر للمطوّرين بحصة 80% من الأرباح.">
-<meta property="og:image" content="hero.jpg">
+<meta property="og:url" content="https://nile-store-1qk.pages.dev/">
+<meta property="og:image" content="https://nile-store-1qk.pages.dev/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="نيل ستور — متجر التطبيقات والألعاب العربية">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="نيل ستور NileStore">
 <meta name="twitter:description" content="متجر أندرويد عربي خفيف: تطبيقات وألعاب عربية، تنزيل مباشر، ونشر للمطوّرين.">
-<meta name="twitter:image" content="hero.jpg">
+<meta name="twitter:image" content="https://nile-store-1qk.pages.dev/images/share.jpg">
 <style>
   :root{
     --nile:#022a48; --nile2:#044e7a; --gold:#d4af37; --gold-dark:#8a6d14;
@@ -116,6 +119,10 @@
   summary{font-weight:700;cursor:pointer;font-size:16px;line-height:1.8}
   details p{color:var(--muted);font-size:15px;line-height:1.95;margin-top:8px}
 
+  .feature-art{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--border);box-shadow:var(--shadow);margin:4px 0 18px}
+  .bg-band{position:relative;border-radius:22px;overflow:hidden;margin-top:22px;box-shadow:var(--shadow)}
+  .bg-band img{display:block;width:100%;height:clamp(180px,42vw,340px);object-fit:cover}
+  .bg-band figcaption{position:absolute;inset-inline:0;bottom:0;padding:34px 20px 16px;color:#fff;font-weight:800;font-size:clamp(17px,4.5vw,22px);line-height:1.7;background:linear-gradient(transparent,rgba(2,42,72,.88))}
   .cta{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px clamp(16px,5vw,22px);text-align:center;margin:30px 0 10px}
   .cta h2{margin-bottom:6px}
   .cta p{color:var(--muted);margin-bottom:18px;line-height:1.95}
@@ -153,7 +160,7 @@
 </header>
 
 <div class="hero">
-  <img class="banner" src="hero.jpg" alt="نيل ستور — حقيبة التسوق والنيل">
+  <img class="banner" src="images/banner.jpg" alt="نيل ستور — متجر التطبيقات والألعاب العربية، تنزيل سريع وآمن">
   <div class="wrap">
     <div class="apphead">
       <img class="icon" src="icon.png" alt="أيقونة تطبيق نيل ستور">
@@ -179,6 +186,7 @@
   <section id="about">
     <h2>عن نيل ستور</h2>
     <p class="lead">نيل ستور متجر تطبيقات وألعاب عربي خفيف، مصمم لاتصال ضعيف ومساحة قليلة. تصفّح تطبيقات وألعاباً عربية بوصف كامل وأحجام واضحة قبل التنزيل، نزّلها وثبّتها مباشرة، وتابع تحديثاتها من مكتبتك. ولو عندك تطبيق، انشره كمطوّر وخليه يوصل لناس أكتر.</p>
+    <figure class="bg-band"><img src="images/sections-bg.jpg" alt="تطبيقات وألعاب وكتب ووسائط عربية فوق النيل" loading="lazy"><figcaption>تطبيقات وألعاب ووسائط عربية في مكان واحد</figcaption></figure>
   </section>
 
   <section>
@@ -193,6 +201,7 @@
 
   <section id="features">
     <h2>شنو البتلقاه في نيل ستور؟</h2>
+    <img class="feature-art" src="images/features.jpg" alt="مميزات نيل ستور: تنزيل سريع، آمن وموثوق، تقييمات حقيقية، تحديثات مستمرة، تطبيقات وألعاب، دعم عربي" loading="lazy">
     <div class="grid">
       <div class="card"><div class="ic">🔍</div><h3>بحث وتصنيفات</h3><p>ابحث وصفِّ حسب التصنيف: ألعاب، تعليم، أدوات، تواصل، تسوق والمزيد.</p></div>
       <div class="card"><div class="ic">🎮</div><h3>ألعاب وتطبيقات عربية</h3><p>أسماء ووصف عربي كامل، تقييمات ومراجعات من المستخدمين، وحجم واضح قبل ما تنزّل.</p></div>
