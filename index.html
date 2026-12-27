@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نيل ستور NileStore — متجر التطبيقات والألعاب العربية</title>
+<meta name="description" content="نيل ستور NileStore: متجر أندرويد عربي خفيف للسودان. اكتشف تطبيقات وألعاب عربية بأحجام واضحة، نزّلها وثبّتها مباشرة، وانشر تطبيقك كمطوّر واكسب 80% من أرباحه.">
+<meta name="theme-color" content="#022a48">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<!-- عند ربط نطاق نهائي: استبدل قيمة og:image و og:url بالرابط الكامل للصفحة -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SD">
+<meta property="og:site_name" content="نيل ستور NileStore">
+<meta property="og:title" content="نيل ستور NileStore — متجر التطبيقات والألعاب العربية">
+<meta property="og:description" content="تطبيقات وألعاب عربية خفيفة بأحجام واضحة، تنزيل وتثبيت مباشر، ونشر للمطوّرين بحصة 80% من الأرباح.">
+<meta property="og:image" content="hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="نيل ستور NileStore">
+<meta name="twitter:description" content="متجر أندرويد عربي خفيف: تطبيقات وألعاب عربية، تنزيل مباشر، ونشر للمطوّرين.">
+<meta name="twitter:image" content="hero.jpg">
+<style>
+  :root{
+    --nile:#022a48; --nile2:#044e7a; --gold:#d4af37; --gold-dark:#8a6d14;
+    --bg:#ffffff; --surface:#f6f8fa; --card:#ffffff; --text:#1f1f1f;
+    --muted:#5f6368; --border:#e3e8ec; --green:#01875f;
+    --shadow:0 2px 10px rgba(2,42,72,.08);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#10161c; --surface:#161e26; --card:#1a242e; --text:#e8edf1;
+      --muted:#a7b3bc; --border:#2a3641; --shadow:0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  a{color:var(--nile2)}
+  @media (prefers-color-scheme:dark){ a{color:#7db9e2} }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* الشريط العلوي */
+  .topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border)}
+  .topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+  .topbar img{width:38px;height:38px;border-radius:10px}
+  .topbar .name{font-weight:800;font-size:18px;color:var(--text)}
+  .topbar .name small{display:block;font-weight:600;font-size:11px;color:var(--muted);line-height:1.2}
+  .topbar nav{margin-inline-start:auto;display:flex;gap:18px;font-size:14px;font-weight:600}
+  .topbar nav a{color:var(--muted);text-decoration:none}
+  .topbar nav a:hover{color:var(--text)}
+  @media (max-width:640px){ .topbar nav a:not(.keep){display:none} }
+
+  /* بطاقة التطبيق على طريقة متاجر التطبيقات */
+  .hero{background:linear-gradient(160deg,var(--nile),var(--nile2));color:#fff}
+  .hero .banner{display:block;width:100%;max-height:300px;object-fit:cover;object-position:center 38%}
+  .apphead{display:flex;gap:22px;align-items:flex-end;padding:0 0 26px;margin-top:-52px;position:relative}
+  .apphead .icon{width:118px;height:118px;border-radius:26px;box-shadow:0 10px 28px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.85);flex:none;background:#fff}
+  .apphead h1{font-size:38px;line-height:1.25}
+  .apphead .latin{color:var(--gold);font-weight:700;font-size:16px}
+  .apphead .by{color:#c7e0f3;font-size:14px}
+  @media (max-width:640px){
+    .apphead{gap:14px;margin-top:-40px}
+    .apphead .icon{width:88px;height:88px;border-radius:20px}
+    .apphead h1{font-size:28px}
+  }
+  .stats{display:flex;flex-wrap:wrap;gap:0;border:1px solid rgba(255,255,255,.25);border-radius:16px;overflow:hidden;margin-bottom:22px}
+  .stats div{flex:1;min-width:120px;text-align:center;padding:12px 8px}
+  .stats div+div{border-inline-start:1px solid rgba(255,255,255,.25)}
+  .stats b{display:block;font-size:17px}
+  .stats span{font-size:12px;color:#c7e0f3}
+  .dl{display:block;text-align:center;background:var(--gold);color:#231600;font-weight:800;font-size:19px;
+      padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+  .dl:hover{background:#e6c65c}
+  .dl-note{text-align:center;font-size:13px;color:#c7e0f3;padding:10px 0 30px}
+
+  main{padding:8px 0 10px}
+  section{padding:26px 0 6px}
+  h2{font-size:24px;color:var(--nile);margin-bottom:12px}
+  @media (prefers-color-scheme:dark){ h2{color:#a9cde8} }
+  .lead{color:var(--muted);font-size:16px;max-width:720px}
+
+  .shots{display:flex;gap:16px;overflow-x:auto;padding:10px 2px 18px;scroll-snap-type:x mandatory}
+  .shots figure{flex:none;text-align:center;scroll-snap-align:start}
+  .shots img{width:180px;height:320px;object-fit:cover;border-radius:22px;border:3px solid #1f1f1f;box-shadow:var(--shadow)}
+  .shots figcaption{font-size:13px;color:var(--muted);margin-top:8px;font-weight:700}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:6px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .card .ic{font-size:28px;line-height:1}
+  .card h3{margin:10px 0 4px;font-size:17px}
+  .card p{color:var(--muted);font-size:15px}
+
+  .split{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+  .split .card{flex:1;min-width:200px;text-align:center}
+  .big{font-size:40px;font-weight:800;color:var(--nile2);line-height:1.2}
+  @media (prefers-color-scheme:dark){ .big{color:var(--gold)} }
+  .split p{color:var(--muted);font-size:14px}
+
+  ol.steps{counter-reset:s;list-style:none;margin-top:6px}
+  ol.steps li{counter-increment:s;position:relative;padding:8px 52px 8px 0;font-size:16px}
+  ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:8px;width:34px;height:34px;
+    border-radius:50%;background:var(--nile);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .note{background:#fff8e6;border:1px solid #f2d492;border-radius:14px;padding:16px 18px;font-size:15px;color:#5c4a12;margin-top:16px}
+  @media (prefers-color-scheme:dark){ .note{background:#2b2410;border-color:#6b5716;color:#ecd9a0} }
+
+  details{border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:10px;background:var(--card)}
+  summary{font-weight:700;cursor:pointer;font-size:16px}
+  details p{color:var(--muted);font-size:15px;margin-top:8px}
+
+  .cta{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 22px;text-align:center;margin:30px 0 10px}
+  .cta h2{margin-bottom:6px}
+  .cta p{color:var(--muted);margin-bottom:18px}
+  .cta .dl{max-width:420px;margin:0 auto}
+
+  footer{border-top:1px solid var(--border);margin-top:36px;padding:26px 0 90px;text-align:center;color:var(--muted);font-size:13px}
+  footer .links{display:flex;gap:22px;justify-content:center;margin-bottom:10px;font-size:14px;font-weight:600}
+  footer a{text-decoration:none}
+
+  /* زر تنزيل ثابت أسفل الشاشة في الهاتف */
+  .sticky-dl{display:none}
+  @media (max-width:640px){
+    .sticky-dl{display:block;position:fixed;bottom:0;inset-inline:0;z-index:10;background:var(--bg);
+      border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+    .sticky-dl .dl{font-size:17px;padding:13px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <img src="icon.png" alt="أيقونة نيل ستور">
+    <div class="name">نيل ستور<small>NileStore</small></div>
+    <nav>
+      <a href="#about">عن المتجر</a>
+      <a href="#features">المميزات</a>
+      <a href="#developers">للمطوّرين</a>
+      <a href="#install">التثبيت</a>
+      <a class="keep" href="#faq">الأسئلة الشائعة</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="banner" src="hero.jpg" alt="نيل ستور — حقيبة التسوق والنيل">
+  <div class="wrap">
+    <div class="apphead">
+      <img class="icon" src="icon.png" alt="أيقونة تطبيق نيل ستور">
+      <div>
+        <h1>نيل ستور</h1>
+        <div class="latin">NileStore</div>
+        <div class="by">متجر التطبيقات والألعاب العربية · السودان</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>مجاني</b><span>التنزيل والتثبيت</span></div>
+      <div><b data-size>حوالي 1.8 ميغابايت</b><span>حجم التطبيق</span></div>
+      <div><b data-version>v2.8</b><span>أحدث إصدار</span></div>
+      <div><b data-min-android>أندرويد 7.0 فأحدث</b><span>يعمل على</span></div>
+    </div>
+    <a class="dl" data-download href="#" rel="noopener">⬇ تنزيل نيل ستور لأندرويد</a>
+    <p class="dl-note">تنزيل مباشر من هذه الصفحة · <span data-version>v2.8</span> · <span data-size>حوالي 1.8 ميغابايت</span></p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="about">
+    <h2>عن نيل ستور</h2>
+    <p class="lead">نيل ستور متجر تطبيقات وألعاب عربي خفيف، مصمم لاتصال ضعيف ومساحة قليلة. تصفّح تطبيقات وألعاباً عربية بوصف كامل وأحجام واضحة قبل التنزيل، نزّلها وثبّتها مباشرة، وتابع تحديثاتها من مكتبتك. ولو عندك تطبيق، انشره كمطوّر وخليه يوصل لناس أكتر.</p>
+  </section>
+
+  <section>
+    <h2>معاينات من المتجر</h2>
+    <div class="shots">
+      <figure><img src="screens/home.jpg" alt="معاينة شاشة التطبيقات في نيل ستور" loading="lazy"><figcaption>التطبيقات — لك</figcaption></figure>
+      <figure><img src="screens/games.jpg" alt="معاينة شاشة الألعاب في نيل ستور" loading="lazy"><figcaption>الألعاب</figcaption></figure>
+      <figure><img src="screens/detail.jpg" alt="معاينة صفحة تفاصيل تطبيق في نيل ستور" loading="lazy"><figcaption>تفاصيل التطبيق</figcaption></figure>
+      <figure><img src="screens/banner.jpg" alt="أقسام نيل ستور" loading="lazy" style="width:320px;object-fit:cover"><figcaption>أقسام متنوعة</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>شنو البتلقاه في نيل ستور؟</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">🔍</div><h3>بحث وتصنيفات</h3><p>ابحث وصفِّ حسب التصنيف: ألعاب، تعليم، أدوات، تواصل، تسوق والمزيد.</p></div>
+      <div class="card"><div class="ic">🎮</div><h3>ألعاب وتطبيقات عربية</h3><p>أسماء ووصف عربي كامل، تقييمات ومراجعات من المستخدمين، وحجم واضح قبل ما تنزّل.</p></div>
+      <div class="card"><div class="ic">⬇️</div><h3>تنزيل وتثبيت مباشر</h3><p>نزّل وثبّت من داخل المتجر، ولو عندك نسخة أقدم حيظهر لك زر «تحديث» في صفحة التطبيق ومكتبتك.</p></div>
+      <div class="card"><div class="ic">🔐</div><h3>دخول بحساب Google</h3><p>سجّل دخولك بحساب Google بدون كلمات سر جديدة، أو تصفّح كضيف لو عايز تتفرج بس.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3>مظهر فاتح وداكن</h3><p>واجهة عربية مريحة بتتأقلم مع مظهر هاتفك، وخيار التنزيل عبر Wi-Fi فقط عشان توفّر بياناتك.</p></div>
+      <div class="card"><div class="ic">✨</div><h3>تحديثات بهدوء</h3><p>نيل ستور بيحدّث نفسه تلقائياً عند توفر إصدار جديد، بدون ما يزعجك بأزرار ورسائل كتيرة.</p></div>
+    </div>
+  </section>
+
+  <section id="developers">
+    <h2>للمطوّرين: انشر تطبيقك واكسب</h2>
+    <p class="lead">عندك تطبيق أندرويد؟ انشره في نيل ستور وخليه يوصل لمستخدمين عرب، وتابع أرباحك من لوحة الأرباح داخل التطبيق.</p>
+    <div class="split" style="margin-top:18px">
+      <div class="card"><div class="big">80%</div><p>حصتك كمطوّر من كل عملية شراء داخل تطبيقك</p></div>
+      <div class="card"><div class="big">20%</div><p>حصة المتجر مقابل التشغيل والمراجعة والدعم</p></div>
+      <div class="card"><div class="big">$20</div><p>الحد الأدنى لطلب السحب</p></div>
+    </div>
+    <ol class="steps">
+      <li>سجّل دخولك بحساب Google وأنشئ حساب مطوّر من داخل التطبيق.</li>
+      <li>فعّل حسابك بدفع رسم التفعيل <b>5,000 جنيه سوداني</b> مرة واحدة عبر تطبيق بنكك إلى الحساب <b>3985079</b> باسم <b>عبدالرحمن عبدالحليم</b>.</li>
+      <li>ارفع صورة إشعار الدفع من داخل التطبيق، وأرسلها كمان في الواتساب إلى <b dir="ltr">+249 11 617 2946</b> مع إيميلك. بعد التأكد من الدفع بيتفعّل حسابك.</li>
+      <li>ارفع تطبيقك: الاسم، الوصف، التصنيف، الأيقونة، لقطات الشاشة وملف التثبيت.</li>
+      <li>كل تطبيق بيمر بمراجعة قبل النشر عشان نضمن جودته وسلامته، وبعد الاعتماد بيظهر للمستخدمين. تحديثاتك اللاحقة لتطبيقك المنشور بتصل للمستخدمين ويظهر لهم زر «تحديث».</li>
+      <li>تابع أرباحك واطلب السحب لما توصّل الحد الأدنى، عبر بنكك أو بنك فيصل الإسلامي (تطبيق فوري) أو وسائل الدفع المتاحة داخل التطبيق.</li>
+    </ol>
+  </section>
+
+  <section id="install">
+    <h2>طريقة التثبيت</h2>
+    <ol class="steps">
+      <li>اضغط زر «تنزيل نيل ستور لأندرويد» في أعلى الصفحة واستنى اكتمال التنزيل.</li>
+      <li>افتح ملف التثبيت اللي نزل. لو طلب الهاتف السماح بالتثبيت من المتصفح، اضغط «الإعدادات» وفعّل «السماح بالتثبيت من هذا المصدر» للمتصفح، وبعدها ارجع.</li>
+      <li>اضغط «تثبيت»، وبعد ما يخلص افتح «نيل ستور» وسجّل دخولك بحساب Google أو تصفّح كضيف.</li>
+    </ol>
+    <p class="note">ليه الهاتف بيطلب السماح؟ لأن نيل ستور بيتنزّل مباشرة من هذه الصفحة وليس من متجر آخر، فالهاتف بيطلب موافقتك مرة واحدة على التثبيت من المتصفح. نزّل نيل ستور من هذه الصفحة فقط عشان تضمن إنك أخدت النسخة الأصلية الأحدث (<span data-version>v2.8</span>).</p>
+  </section>
+
+  <section id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details>
+      <summary>هل نيل ستور مجاني؟</summary>
+      <p>أيوه، تنزيل نيل ستور واستخدامه مجاني. بعض التطبيقات داخل المتجر ممكن تكون مدفوعة أو فيها مشتريات، وسعرها بيظهر بوضوح في صفحة التطبيق قبل التنزيل.</p>
+    </details>
+    <details>
+      <summary>ليه ما بلقاه في متجر بلاي؟</summary>
+      <p>نيل ستور متجر مستقل، فبيتنزّل مباشرة من هذه الصفحة. خطوات التثبيت بسيطة وموضحة فوق، وبتاخد أقل من دقيقة.</p>
+    </details>
+    <details>
+      <summary>هل لازم أسجّل دخول عشان أتصفح؟</summary>
+      <p>لا، تقدر تتصفح التطبيقات والألعاب كضيف. تسجيل الدخول بحساب Google بيخليك تقيّم وتراجع، وبيحفظ مكتبتك، وهو مطلوب لو عايز تنشر تطبيق كمطوّر.</p>
+    </details>
+    <details>
+      <summary>كيف بتتحدّث التطبيقات ونيل ستور نفسه؟</summary>
+      <p>لما يتوفر تحديث لتطبيق عندك، بيظهر زر «تحديث» في صفحة التطبيق وفي مكتبتك. ونيل ستور نفسه بيتحقق من التحديثات وبيحدّث نفسه بهدوء عند توفر إصدار جديد.</p>
+    </details>
+    <details>
+      <summary>عندي تطبيق وعايز أنشره، أبدأ من وين؟</summary>
+      <p>نزّل نيل ستور، سجّل دخولك بحساب Google، وأنشئ حساب مطوّر من داخل التطبيق. خطوات التفعيل والنشر موضحة في قسم «للمطوّرين» فوق.</p>
+    </details>
+    <details>
+      <summary>بياناتي آمنة؟</summary>
+      <p>بناخد بس البيانات اللازمة لتشغيل حسابك والمتجر، وما بنبيع بياناتك لأي جهة. التفاصيل كاملة في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+    </details>
+  </section>
+
+  <div class="cta">
+    <h2>جاهز تجرّب؟</h2>
+    <p>نزّل نيل ستور <span data-version>v2.8</span> مجاناً وابدأ اكتشاف تطبيقات وألعاب عربية خفيفة.</p>
+    <a class="dl" data-download href="#" rel="noopener">⬇ تنزيل نيل ستور لأندرويد</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="links">
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="terms.html">الشروط والأحكام</a>
+    <a href="#faq">الأسئلة الشائعة</a>
+  </div>
+  <p>نيل ستور NileStore © 2026 — متجر عربي مستقل، غير تابع لأي متجر آخر.</p>
+</footer>
+
+<div class="sticky-dl">
+  <a class="dl" data-download href="#" rel="noopener">⬇ تنزيل نيل ستور مجاناً</a>
+</div>
+
+<script src="config.js"></script>
+<script>
+  (function () {
+    var c = window.NILESTORE || {};
+    document.querySelectorAll("[data-download]").forEach(function (a) {
+      if (c.downloadUrl) a.href = c.downloadUrl;
+    });
+    document.querySelectorAll("[data-version]").forEach(function (el) {
+      if (c.version) el.textContent = c.version;
+    });
+    document.querySelectorAll("[data-size]").forEach(function (el) {
+      if (c.size) el.textContent = c.size;
+    });
+    document.querySelectorAll("[data-min-android]").forEach(function (el) {
+      if (c.minAndroid) el.textContent = c.minAndroid;
+    });
+  })();
+</script>
+</body>
+</html>
