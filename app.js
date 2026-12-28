@@ -21,8 +21,8 @@
       var n = Number(bytes);
       if (!isFinite(n) || n <= 0) return "";
       if (n < 1024 * 1024) return "حوالي " + Math.round(n / 1024) + " كيلوبايت";
-      var mb = n / (1024 * 1024);
-      return "حوالي " + (mb >= 10 ? Math.round(mb) : mb.toFixed(1)) + " ميغابايت";
+      var mb = n / 1000000;
+      return mb.toFixed(2) + "MB";
     }
 
     function publicApkUrl(path) {
