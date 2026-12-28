@@ -5,9 +5,9 @@
 // مفتاح anon مفتاح عام مخصص لقراءة الكتالوج بسياسات RLS، وليس سراً.
 // ============================================================
 window.NILESTORE = {
-  version: "v2.8",
+  version: "v2.9",
   downloadUrl:
-    "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v2.8.apk",
+    "https://nile-store-1qk.pages.dev/nilestore-v2.9.apk",
   size: "حوالي 1.8 ميغابايت",
   minAndroid: "أندرويد 7.0 فأحدث",
   supabaseUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co",
