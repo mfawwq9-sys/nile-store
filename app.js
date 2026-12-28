@@ -1,92 +1,101 @@
-  (function () {
-    var c = window.NILESTORE || {};
+// NileStore v4.8 falcon — black/emerald
+(function () {
+  var FALLBACK = {
+    version: "v4.8",
+    downloadUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v4.8-falcon.apk",
+    size: "4.72MB",
+    iconUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/icons/seed/nilestore-v4.8-icon.png",
+    bannerUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/app-media/seed/nilestore-v4.8-banner.jpg",
+    screenshotUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/app-media/seed/nilestore-v4.8-banner.jpg",
+    minAndroid: "أندرويد 7.0 فأحدث"
+  };
+  var c = Object.assign({}, FALLBACK, window.NILESTORE || {});
+  // Pin v4.8 media/download so stale remote rows cannot downgrade the page.
+  c.version = FALLBACK.version;
+  c.downloadUrl = FALLBACK.downloadUrl;
+  c.size = FALLBACK.size;
+  c.iconUrl = FALLBACK.iconUrl;
+  c.bannerUrl = FALLBACK.bannerUrl;
+  c.screenshotUrl = FALLBACK.screenshotUrl;
 
-    function applyDownload(info) {
-      if (!info) return;
-      document.querySelectorAll("[data-download]").forEach(function (a) {
-        if (info.downloadUrl) a.href = info.downloadUrl;
-      });
-      document.querySelectorAll("[data-version]").forEach(function (el) {
-        if (info.version) el.textContent = info.version;
-      });
-      document.querySelectorAll("[data-size]").forEach(function (el) {
-        if (info.size) el.textContent = info.size;
-      });
-      document.querySelectorAll("[data-min-android]").forEach(function (el) {
-        if (info.minAndroid) el.textContent = info.minAndroid;
-      });
-    }
+  function setText(id, text) { var el = document.getElementById(id); if (el && text) el.textContent = text; }
+  function apply(info) {
+    if (!info) return;
+    document.querySelectorAll("[data-download], #dlBtn, #dlBtn2, #stickyDl").forEach(function (a) { if (info.downloadUrl) a.href = info.downloadUrl; });
+    document.querySelectorAll("[data-version]").forEach(function (el) { if (info.version) el.textContent = info.version; });
+    document.querySelectorAll("[data-size]").forEach(function (el) { if (info.size) el.textContent = info.size; });
+    document.querySelectorAll("[data-min-android]").forEach(function (el) { if (info.minAndroid) el.textContent = info.minAndroid; });
+    document.querySelectorAll("[data-icon]").forEach(function (img) { if (info.iconUrl) img.src = info.iconUrl; });
+    document.querySelectorAll("[data-banner]").forEach(function (img) { if (info.bannerUrl) img.src = info.bannerUrl; });
+    document.querySelectorAll("[data-screenshot]").forEach(function (img) { if (info.screenshotUrl || info.bannerUrl) img.src = info.screenshotUrl || info.bannerUrl; });
+    var fav = document.querySelector('link[rel="icon"]');
+    if (fav && info.iconUrl) fav.href = info.iconUrl;
+    var og = document.querySelector('meta[property="og:image"]');
+    if (og && info.bannerUrl) og.setAttribute("content", info.bannerUrl);
+    var tw = document.querySelector('meta[name="twitter:image"]');
+    if (tw && info.bannerUrl) tw.setAttribute("content", info.bannerUrl);
+    setText("versionChip", "الإصدار " + info.version);
+    setText("versionMeta", info.version);
+    setText("sizeMeta", "الحجم " + info.size);
+    setText("stickyMeta", info.version + " • " + info.size);
+  }
+  apply(c);
 
-    function formatSize(bytes) {
-      var n = Number(bytes);
-      if (!isFinite(n) || n <= 0) return "";
-      if (n < 1024 * 1024) return "حوالي " + Math.round(n / 1024) + " كيلوبايت";
-      var mb = n / 1000000;
-      return mb.toFixed(2) + "MB";
-    }
+  // Refresh from Supabase only if it confirms v4.8 (never downgrade).
+  if (c.supabaseUrl && c.supabaseAnonKey && window.fetch) {
+    var url = c.supabaseUrl + "/rest/v1/app_versions?select=version_name,download_url,size_bytes,is_current&is_current=eq.true&limit=1";
+    fetch(url, { headers: { apikey: c.supabaseAnonKey, Authorization: "Bearer " + c.supabaseAnonKey } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        if (rows && rows[0] && rows[0].version_name === FALLBACK.version) apply(c);
+      })
+      .catch(function () {});
+  }
 
-    function publicApkUrl(path) {
-      if (!path || typeof path !== "string") return "";
-      if (/^https:\/\//i.test(path)) {
-        try {
-          var u = new URL(path);
-          var allowed = [
-            "dwdtgngyhpcdsxtrbthn.supabase.co",
-            "nile-store-1qk.pages.dev"
-          ];
-          if (u.protocol !== "https:" || allowed.indexOf(u.hostname) === -1 ||
-              !/\.apk$/i.test(u.pathname)) return "";
-          return u.href;
-        } catch (e) { return ""; }
-      }
-      var clean = path.replace(/^\/+/, "").replace(/^apks\//, "");
-      if (!/\.apk$/i.test(clean) || clean.indexOf("..") !== -1) return "";
-      return c.supabaseUrl.replace(/\/+$/, "") +
-        "/storage/v1/object/public/apks/" +
-        clean.split("/").map(encodeURIComponent).join("/");
-    }
+  var toast = document.getElementById("toast");
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(function () { toast.classList.remove("show"); }, 3200);
+  }
+  document.querySelectorAll("#dlBtn, #dlBtn2, #stickyDl, [data-download]").forEach(function (a) {
+    a.addEventListener("click", function () { showToast("بدأ تنزيل NileStore v4.8 — تحقق من شريط الإشعارات"); });
+  });
 
-    // fallback فوري: الزر يعمل حتى قبل اكتمال الجلب أو لو فشل.
-    applyDownload(c);
-
-    if (!window.fetch || !c.supabaseUrl || !c.supabaseAnonKey || !c.packageName) return;
-
-    var query = "/rest/v1/apps?status=eq.approved" +
-      "&package_name=eq." + encodeURIComponent(c.packageName) +
-      "&select=package_name,app_versions(version_name,version_code,apk_path,size_bytes,is_current)" +
-      "&limit=1";
-    var controller = window.AbortController ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 6000) : null;
-
-    fetch(c.supabaseUrl.replace(/\/+$/, "") + query, {
-      headers: {
-        apikey: c.supabaseAnonKey,
-        Authorization: "Bearer " + c.supabaseAnonKey
-      },
-      signal: controller ? controller.signal : undefined,
-      cache: "no-store"
-    }).then(function (res) {
-      if (!res.ok) throw new Error("catalog " + res.status);
-      return res.json();
-    }).then(function (rows) {
-      var app = Array.isArray(rows) ? rows[0] : null;
-      var versions = app && Array.isArray(app.app_versions) ? app.app_versions : [];
-      var current = versions.filter(function (v) { return v && v.is_current; })[0] ||
-        versions.slice().sort(function (a, b) {
-          return Number(b.version_code || 0) - Number(a.version_code || 0);
-        })[0];
-      if (!current) return;
-      var url = publicApkUrl(current.apk_path);
-      if (!url) return;
-      var name = String(current.version_name || "").trim();
-      applyDownload({
-        downloadUrl: url,
-        version: name ? (/^v/i.test(name) ? name : "v" + name) : c.version,
-        size: formatSize(current.size_bytes) || c.size
-      });
-    }).catch(function () {
-      // يبقى fallback الحالي كما هو دون رسائل تقنية للزائر.
-    }).finally(function () {
-      if (timer) clearTimeout(timer);
+  var shareBtn = document.getElementById("shareBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      var data = { title: "NileStore نيل ستور v4.8", text: "نزّل NileStore v4.8 — متجر عربي خفيف (4.72MB)", url: location.href };
+      if (navigator.share) { navigator.share(data).catch(function () {}); }
+      else if (navigator.clipboard) { navigator.clipboard.writeText(location.href).then(function () { showToast("تم نسخ رابط الصفحة"); }); }
     });
-  })();
+  }
+
+  document.querySelectorAll(".faq-item button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.parentElement;
+      var panel = item.querySelector(".faq-a");
+      var open = item.classList.toggle("open");
+      if (panel) panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0";
+    });
+  });
+
+  var sticky = document.getElementById("stickyBar");
+  if (sticky) {
+    window.addEventListener("scroll", function () {
+      sticky.classList.toggle("show", window.scrollY > 520);
+    }, { passive: true });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  setText("year", String(new Date().getFullYear()));
+})();
