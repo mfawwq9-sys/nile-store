@@ -1,0 +1,6 @@
+*.jks
+*.keystore
+*.env
+*.env.*
+*backup*.json
+.DS_Store
