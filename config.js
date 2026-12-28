@@ -1,7 +1,7 @@
-// NileStore v4.8 — إعدادات التنزيل والوسائط
+// NileStore v5.1 — إعدادات التنزيل والوسائط
 window.NILESTORE = {
-  version: "v4.9",
-  downloadUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v4.8-falco9.apk",
+  version: "v5.1",
+  downloadUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v5.1.apk",
   size: "4.47MB",
   iconUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/icons/seed/nilestore-v4.8-icon.png",
   bannerUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/app-media/seed/nilestore-v4.8-banner.jpg",
