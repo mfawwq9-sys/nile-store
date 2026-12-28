@@ -1,15 +1,15 @@
-// NileStore v4.9 (v49) - بانر الهيرو مرة واحدة ولقطات واجهات مختلفة
+// NileStore v5.1 (v51) - بانر الهيرو مرة واحدة ولقطات واجهات مختلفة
 (function () {
   var FALLBACK = {
-    version: "v4.9",
-    downloadUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v4.9.apk",
+    version: "v5.1",
+    downloadUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v5.1.apk",
     size: "4.47MB",
     iconUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/icons/seed/nilestore-v4.8-icon.png",
     bannerUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/app-media/seed/nilestore-v4.8-banner.jpg",
     minAndroid: "أندرويد"
   };
   var c = Object.assign({}, FALLBACK, window.NILESTORE || {});
-  // تثبيت v4.9 حتى لا تعيد بيانات قديمة الصفحة إلى v4.8
+  // تثبيت v5.1 حتى لا تعيد بيانات قديمة الصفحة إلى v4.8
   c.version = FALLBACK.version;
   c.downloadUrl = FALLBACK.downloadUrl;
   c.size = FALLBACK.size;
