@@ -1,11 +1,15 @@
-// NileStore v5.4 — إعدادات التنزيل والوسائط
+// ============================================================
+// إعدادات التنزيل
+// الصفحة تجلب أحدث إصدار معتمد من كتالوج Supabase العام عند فتحها.
+// القيم التالية fallback فقط لو تعذر الجلب، فلا حاجة لتعديلها مع كل إصدار.
+// مفتاح anon مفتاح عام مخصص لقراءة الكتالوج بسياسات RLS، وليس سراً.
+// ============================================================
 window.NILESTORE = {
-  version: "v5.4",
-  downloadUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v5.4-final5.apk",
-  size: "4.51MB",
-  iconUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/icons/seed/nilestore-v4.8-icon.png",
-  bannerUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/app-media/seed/nilestore-v4.8-banner.jpg",
-    screenshotUrl: "",
+  version: "v5.5",
+  versionCode: 46,
+  downloadUrl:
+    "https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v5.5.apk",
+  size: "4.52MB",
   minAndroid: "أندرويد 7.0 فأحدث",
   supabaseUrl: "https://dwdtgngyhpcdsxtrbthn.supabase.co",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR3ZHRnbmd5aHBjZHN4dHJidGhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODAzNzgsImV4cCI6MjExMzg1NjM3OH0.6dKSHzqwwWsYAX1-5JBPkzIjWErM4aYYjvtp7SefQu8",

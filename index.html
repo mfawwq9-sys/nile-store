@@ -1,91 +1,105 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NileStore نيل ستور v5.4 — متجر التطبيقات والألعاب والكتب والروايات العربية</title>
-<meta name="description" content="نزّل NileStore v5.4 — متجر عربي خفيف للتطبيقات والألعاب والكتب والروايات. تنزيل مباشر بحجم 4.51MB.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" type="image/png" href="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/icons/seed/nilestore-v4.8-icon.png">
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نيل ستور NileStore — متجر التطبيقات والألعاب والكتب السوداني</title>
+<meta name="description" content="NileStore: متجر تطبيقات وألعاب وكتب وروايات سوداني خفيف وآمن وسريع، مصمم للنت الضعيف.">
+<meta name="theme-color" content="#050807">
+<link rel="icon" type="image/png" href="assets-v49/icon.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_SD">
-<meta property="og:title" content="NileStore نيل ستور v5.4 — نزّل التطبيق">
-<meta property="og:description" content="متجر عربي خفيف للتطبيقات والألعاب والكتب والروايات. تنزيل مباشر بحجم 4.51MB.">
+<meta property="og:title" content="نيل ستور NileStore">
+<meta property="og:description" content="متجر تطبيقات وألعاب وكتب وروايات سوداني خفيف وآمن وسريع.">
 <meta property="og:url" content="https://nile-store-1qk.pages.dev/">
-<meta property="og:image" content="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/app-media/seed/nilestore-v4.8-banner.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://nile-store-1qk.pages.dev/assets-v49/banner.jpg">
 <style>
-:root{--bg:#000;--panel:#04150f;--card:#06231a;--line:rgba(212,175,55,.28);--emerald:#10b981;--gold:#d4af37;--gold2:#f2d67c;--text:#f5f7f2;--muted:#b9c9bf}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(16,185,129,.22),transparent 60%),radial-gradient(700px 420px at 0 35%,rgba(212,175,55,.12),transparent 60%),linear-gradient(180deg,#000,#02120c 55%,#000);color:var(--text);line-height:1.8}
-a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-.wrap{width:min(1100px,92%);margin-inline:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:12px;padding:10px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem}.brand img{width:42px;height:42px;border-radius:12px;border:1px solid var(--line)}
-.nav nav{margin-inline-start:auto;display:flex;gap:18px;color:var(--muted);font-weight:500}
-.hero{padding:44px 0 30px;text-align:center}
-.banner{width:min(920px,100%);margin:0 auto 26px;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 6px rgba(16,185,129,.06)}
-.chip{display:inline-block;padding:3px 14px;border:1px solid var(--line);border-radius:999px;color:var(--gold2);background:rgba(212,175,55,.08);font-weight:600}
-h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.35;margin:14px 0 6px}h1 span{color:var(--gold2)}
-.lead{color:var(--muted);max-width:620px;margin:0 auto 22px;font-size:1.08rem}
-.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--emerald),#047857);color:#fff;font-weight:700;font-size:1.1rem;padding:14px 34px;border-radius:16px;border:1px solid rgba(242,214,124,.55);box-shadow:0 14px 34px rgba(16,185,129,.35)}
-.btn svg{width:22px;height:22px}.meta{color:var(--muted);margin-top:12px;font-size:.95rem}.meta b{color:var(--gold2)}
-section{padding:38px 0}h2{text-align:center;font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 6px}.sub{text-align:center;color:var(--muted);margin:0 auto 26px;max-width:560px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.card{background:linear-gradient(160deg,var(--card),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center}
-.card .ic{width:52px;height:52px;margin:0 auto 8px;border-radius:16px;display:grid;place-items:center;color:var(--gold2);background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35)}
-.card svg{width:26px;height:26px}.card h3{margin:0 0 2px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.shot{text-align:center}.shot figcaption{margin-top:10px;color:var(--muted);font-weight:600}
-.phone{margin:0 auto;width:min(240px,100%);aspect-ratio:9/18.5;background:#02120c;border:2px solid rgba(212,175,55,.45);border-radius:30px;padding:14px 12px;text-align:start;box-shadow:0 20px 44px rgba(0,0,0,.55);overflow:hidden;font-size:.78rem}
-.phone .bar{height:5px;width:52px;border-radius:99px;background:rgba(255,255,255,.25);margin:0 auto 12px}
-.phone h4{margin:0 0 10px;font-size:.95rem;color:var(--gold2)}
-.search{background:#0a2e22;border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:7px 10px;color:var(--muted);margin-bottom:10px}
-.chips{display:flex;gap:6px;margin-bottom:12px}.chips i{font-style:normal;background:rgba(212,175,55,.14);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
-.row{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:8px;margin-bottom:8px}
-.tile{flex:0 0 36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:700;color:#04150f}
-.t1{background:#34d399}.t2{background:#f2d67c}.t3{background:#7dd3fc}.t4{background:#f0abfc}.t5{background:#fda4af}.t6{background:#a7f3d0}
-.row b{display:block;line-height:1.4}.row small{color:var(--muted)}.row .go{margin-inline-start:auto;background:var(--emerald);color:#fff;border-radius:9px;padding:2px 10px;font-weight:700}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.cat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 8px;text-align:center}.cat .tile{width:36px;margin:0 auto 6px}
-.bigicon{width:76px;height:76px;border-radius:22px;margin:4px auto 8px;border:1px solid var(--line)}
-.center{text-align:center}.stars{color:var(--gold);letter-spacing:3px;font-size:1rem}
-.rate{display:flex;align-items:center;gap:8px;margin:5px 0;color:var(--muted)}.track{flex:1;height:7px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--emerald),var(--gold))}
-.install{display:block;text-align:center;background:linear-gradient(135deg,var(--emerald),#047857);border-radius:13px;padding:9px;font-weight:700;margin-top:12px;color:#fff}
-.prog{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--emerald))}
-.cta{background:linear-gradient(160deg,#073b2a,#02120c);border:1px solid var(--line);border-radius:26px;padding:34px 20px;text-align:center}
-footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:24px 0 34px;font-size:.92rem}
-@media(max-width:560px){.nav nav{display:none}.hero{padding-top:26px}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav"><a class="brand" href="#top"><img src="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/icons/seed/nilestore-v4.8-icon.png" alt="أيقونة NileStore">NileStore نيل ستور</a><nav><a href="#features">المميزات</a><a href="#shots">لقطات الشاشة</a><a href="#download">التنزيل</a></nav></div></header>
-<main id="top">
-<div class="wrap hero">
-<img class="banner" src="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/app-media/seed/nilestore-v4.8-banner.jpg" alt="بانر NileStore بصقر النيل">
-<span class="chip">الإصدار الجديد v5.4</span>
-<h1>متجرك العربي <span>للتطبيقات والألعاب والكتب والروايات</span></h1>
-<p class="lead">تجربة خفيفة وسريعة بالعربية كاملة للتطبيقات والألعاب والكتب والروايات، بتنزيل مباشر وتحديثات مستمرة، مصممة لتعمل بسلاسة حتى مع الاتصال الضعيف.</p>
-<a class="btn" id="downloadBtn" href="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v5.4-final5.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></svg>تنزيل NileStore v5.4</a>
-<p class="meta">الحجم <b>4.51MB</b> · أندرويد · تنزيل مباشر APK</p>
+@font-face{font-family:"NileArabic";src:url("fonts/ui_arabic.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"NileArabic";src:url("fonts/ui_arabic_bold.ttf") format("truetype");font-weight:700 900;font-display:swap}
+:root{--bg:#050807;--card:#0d1713;--card2:#122019;--teal:#0a9b6e;--teal2:#07845f;--gold:#f2b51c;--text:#f5f8f6;--muted:#b9c9c0;--border:#234338}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"NileArabic",Tahoma,Arial,sans-serif;background:radial-gradient(700px 380px at 85% -60px,rgba(10,155,110,.32),transparent 65%),linear-gradient(180deg,#050807,#07120e 55%,#050807);color:var(--text);line-height:1.75;padding-bottom:92px}
+.wrap{width:min(980px,100%);margin-inline:auto;padding-inline:18px}
+header{display:flex;align-items:center;gap:11px;padding:18px 0 4px}
+header img{width:46px;height:46px;border-radius:13px;border:1px solid var(--border)}
+header b{font-size:19px;line-height:1.3}header small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.hero{text-align:center;padding:28px 0 8px}
+.hero .logo{width:104px;height:104px;border-radius:27px;border:1px solid var(--border);box-shadow:0 18px 42px rgba(0,0,0,.45)}
+.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.45;margin-top:14px;font-weight:900}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:580px;margin:6px auto 0}
+.dl{display:inline-block;margin-top:20px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;text-decoration:none;font-weight:900;font-size:18px;padding:13px 38px;border-radius:999px;box-shadow:0 12px 28px rgba(7,132,95,.35)}
+.meta{margin-top:11px;color:var(--muted);font-size:14px}.meta b{color:var(--text)}
+.banner{margin:24px auto 4px;max-width:860px}
+.banner img{width:100%;display:block;border-radius:24px;border:1px solid var(--border);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+h2{font-size:24px;font-weight:900;margin:34px 0 14px}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:none;width:196px;scroll-snap-align:start;text-align:center}
+.shot .phone{border-radius:30px;border:1px solid var(--border);background:#000;padding:7px;box-shadow:0 14px 32px rgba(0,0,0,.38)}
+.shot img{width:100%;display:block;border-radius:24px;aspect-ratio:720/1560;object-fit:cover}
+.shot figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.point{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:20px;padding:16px}
+.point .ic{width:42px;height:42px;border-radius:13px;background:rgba(10,155,110,.16);display:grid;place-items:center;margin-bottom:9px}
+.point .ic svg{width:23px;height:23px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.point b{font-size:16px}.point p{color:var(--muted);font-size:14px;line-height:1.7}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;color:var(--muted);font-size:15px}
+.step b{color:var(--text);display:block;font-size:16px;margin-bottom:3px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal2);color:#fff;font-weight:900;margin-bottom:9px}
+footer{border-top:1px solid var(--border);margin-top:34px;padding:20px 0 8px;text-align:center;color:var(--muted);font-size:14px}
+.company{margin-top:36px;background:linear-gradient(160deg,#10130c,#0d1713 55%,#07120e);border:1px solid #6b5716;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 16px 38px rgba(0,0,0,.35)}.company img{width:92px;height:92px;border-radius:22px;border:1px solid #6b5716;box-shadow:0 10px 26px rgba(0,0,0,.45)}.company h2{margin:10px 0 2px;font-size:22px;color:#f2c94c}.company .eng{color:#f5f8f6;font-weight:800}.company .tag{color:var(--muted);font-size:14px}.company .line{width:64px;height:3px;border-radius:99px;background:linear-gradient(90deg,#f2b51c,#0a9b6e);margin:12px auto 0}
+footer a{color:#4cc79a;font-weight:700;text-decoration:none;margin:0 10px}
+.sticky{position:fixed;inset-inline:0;bottom:0;background:rgba(5,10,8,.94);border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;z-index:10}
+.sticky img{width:44px;height:44px;border-radius:12px}
+.sticky .t{flex:1;min-width:0;line-height:1.35}.sticky .t b{font-size:16px}.sticky .t small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky a{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;text-decoration:none;font-weight:900;padding:11px 30px;border-radius:999px;font-size:16px}
+@media(max-width:520px){.hero{padding-top:20px}.shot{width:172px}.points,.steps{grid-template-columns:1fr 1fr}.point,.step{padding:13px}.point p,.step{font-size:13px}}
+</style></head>
+<body><div class="wrap">
+<header><img src="assets-v49/icon.png" alt="شعار نيل ستور"><div><b>نيل ستور</b><small>NileStore · نيل سوفت للبرمجيات</small></div></header>
+<main>
+<section class="hero">
+<img class="logo" src="assets-v49/icon.png" alt="أيقونة نيل ستور">
+<h1>متجر التطبيقات والألعاب والكتب <span>السوداني</span></h1>
+<p>خفيف وآمن وسريع، ومصمم يشتغل معاك حتى في النت الضعيف.</p>
+<a class="dl" data-download href="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v5.5.apk" rel="noopener">تنزيل نيل ستور مجاناً</a>
+<p class="meta">الإصدار <b data-version>v5.5</b> · الحجم <b data-size>4.52MB</b> · <b data-min-android>أندرويد 7.0 فأحدث</b></p>
+<div class="banner"><img src="assets-v49/banner.jpg" alt="NileStore — متجر التطبيقات والألعاب والكتب السوداني"></div>
+</section>
+<h2>لقطات من التطبيق</h2>
+<div class="shots">
+<figure class="shot"><div class="phone"><img src="assets-v49/02-home.jpg" alt="الرئيسية في نيل ستور" loading="lazy"></div><figcaption>الرئيسية</figcaption></figure>
+<figure class="shot"><div class="phone"><img src="assets-v49/03-apps.jpg" alt="التطبيقات في نيل ستور" loading="lazy"></div><figcaption>التطبيقات</figcaption></figure>
+<figure class="shot"><div class="phone"><img src="assets-v49/04-games.jpg" alt="الألعاب في نيل ستور" loading="lazy"></div><figcaption>الألعاب</figcaption></figure>
+<figure class="shot"><div class="phone"><img src="assets-v49/05-app-detail.jpg" alt="صفحة تطبيق في نيل ستور" loading="lazy"></div><figcaption>صفحة التطبيق</figcaption></figure>
+<figure class="shot"><div class="phone"><img src="assets-v49/06-categories.jpg" alt="الفئات في نيل ستور" loading="lazy"></div><figcaption>الفئات</figcaption></figure>
+<figure class="shot"><div class="phone"><img src="assets-v49/08-ratings.jpg" alt="التقييمات في نيل ستور" loading="lazy"></div><figcaption>التقييمات</figcaption></figure>
 </div>
-<section id="features"><div class="wrap"><h2>لماذا نيل ستور؟</h2><p class="sub">كل ما تحتاجه في مكان واحد، دون تعقيد.</p><div class="grid">
-<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>آمن وموثوق</h3><p>روابط تنزيل مباشرة ومفحوصة.</p></div>
-<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div><h3>خفيف وسريع</h3><p>حجم صغير وأداء سلس.</p></div>
-<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></div><h3>بحث ذكي</h3><p>اعثر على تطبيقك في ثوانٍ.</p></div>
-<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div><h3>تصنيفات واضحة</h3><p>تطبيقات وألعاب مرتبة بعناية.</p></div>
-<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg></div><h3>تحديثات مستمرة</h3><p>أحدث الإصدارات أولاً بأول.</p></div>
-<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></div><h3>واجهة عربية</h3><p>مصممة من البداية للعربية.</p></div>
-</div></div></section>
-<section id="shots"><div class="wrap"><h2>لقطات من التطبيق</h2><p class="sub">جولة سريعة داخل واجهات نيل ستور.</p><div class="shots">
-<figure class="shot"><div class="phone" style="padding:0"><img src="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/screenshots/seed/nilestore-v4.9-02-home.jpg" alt="الشاشة الرئيسية في تطبيق NileStore" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><figcaption>الشاشة الرئيسية</figcaption></figure>
-<figure class="shot"><div class="phone" style="padding:0"><img src="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/screenshots/seed/nilestore-v4.9-06-categories.jpg" alt="التصنيفات في تطبيق NileStore" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><figcaption>تصنيفات التطبيقات</figcaption></figure>
-<figure class="shot"><div class="phone" style="padding:0"><img src="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/screenshots/seed/nilestore-v4.9-05-app-detail.jpg" alt="تفاصيل التطبيق في NileStore" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><figcaption>صفحة تفاصيل التطبيق</figcaption></figure>
-<figure class="shot"><div class="phone" style="padding:0"><img src="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/screenshots/seed/nilestore-v4.9-07-account-falcon.jpg" alt="تنزيلاتي في تطبيق NileStore" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><figcaption>مدير التنزيلات</figcaption></figure>
-</div></div></section>
-<section id="download"><div class="wrap"><div class="cta"><h2>جاهز للبدء؟</h2><p class="sub">نزّل أحدث إصدار من نيل ستور الآن.</p><a class="btn" href="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v5.4-final5.apk">تنزيل v5.4 · 4.51MB</a></div></div></section>
+<h2>ليه نيل ستور؟</h2>
+<section class="points">
+<div class="point"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div><b>خفيف وسريع</b><p>حجمه 4.52MB بس، وما بيستهلك مساحة هاتفك.</p></div>
+<div class="point"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></div><b>يعمل مع ضعف النت</b><p>تنزيل يستأنف من حيث وقف، وأحجام واضحة قبل ما تبدأ.</p></div>
+<div class="point"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><b>آمن وموثوق</b><p>جواز أمان يوريك صلاحيات كل تطبيق وحجمه وبصمته.</p></div>
+<div class="point"><div class="ic"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg></div><b>للمطور السوداني</b><p>انشر تطبيقك مجاناً ووصّله للناس، مع صفحة ناشر وإحصاءات.</p></div>
+</section>
+<h2>خطوات التثبيت</h2>
+<section class="steps">
+<div class="step"><b>نزّل التطبيق</b>اضغط زر التنزيل وحمّل ملف NileStore.</div>
+<div class="step"><b>افتح الملف</b>اسمح بالتثبيت من المتصفح لو طلب منك.</div>
+<div class="step"><b>ابدأ الاستكشاف</b>افتح المتجر واكتشف التطبيقات والألعاب والكتب والروايات.</div>
+</section>
 </main>
-<footer><div class="wrap">NileStore نيل ستور · الإصدار v5.4 · صُنع بحب للمستخدم العربي</div></footer>
-<script src="config.js?v=545"></script>
-<script src="app.js?v=545"></script>
-</body>
-</html>
+<section class="company" aria-label="نيل سوفت للبرمجيات">
+<img src="assets-v55/nilesoft-logo.png" alt="شعار نيل سوفت للبرمجيات" loading="lazy">
+<h2>نيل سوفت للبرمجيات</h2>
+<p class="eng">م | عبدالرحمن عبدالحليم</p>
+<p class="tag">مهندس برمجيات · تطبيقات وألعاب وكتب وروايات سودانية</p>
+<div class="line"></div>
+</section>
+<footer><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a>
+<p style="margin-top:8px">نيل ستور NileStore — من نيل سوفت للبرمجيات · صُنع في السودان</p></footer>
+</div>
+<div class="sticky"><img src="assets-v49/icon.png" alt="">
+<div class="t"><b>NileStore</b><small><span data-version>v5.5</span> · <span data-size>4.52MB</span></small></div>
+<a data-download href="https://dwdtgngyhpcdsxtrbthn.supabase.co/storage/v1/object/public/apks/seed/nilestore-v5.5.apk" rel="noopener">تنزيل</a></div>
+<script src="config.js?v=55"></script><script src="analytics.js"></script><script src="app.js?v=55"></script>
+</body></html>
