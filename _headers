@@ -1,28 +1,24 @@
-# NileStore v5.4 (v54) - أمان وخط عربي وكسر كاش
+# ترويسات أمان أساسية لكل صفحات وملفات الموقع
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://dwdtgngyhpcdsxtrbthn.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://dwdtgngyhpcdsxtrbthn.supabase.co; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://dwdtgngyhpcdsxtrbthn.supabase.co; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://dwdtgngyhpcdsxtrbthn.supabase.co; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
 
-/
-  Cache-Control: no-cache, no-store, must-revalidate
-
-/index.html
-  Cache-Control: no-cache, no-store, must-revalidate
-
-/config.js
-  Cache-Control: no-cache, no-store, must-revalidate
-
-/app.js
-  Cache-Control: no-cache, no-store, must-revalidate
-
+# الصور تتخزن مؤقتاً عند الزائر أسبوعاً عشان الصفحة تفتح أسرع
 /hero.jpg
   Cache-Control: public, max-age=604800
-
 /icon.png
+  Cache-Control: public, max-age=604800
+/assets-v49/*
+  Cache-Control: public, max-age=604800
+
+/assets-v55/*
+  Cache-Control: public, max-age=604800
+
+/fonts/*
   Cache-Control: public, max-age=604800
 
 /screens/*
