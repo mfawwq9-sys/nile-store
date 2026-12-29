@@ -18,6 +18,9 @@
 /assets-v55/*
   Cache-Control: public, max-age=604800
 
+/assets-site/*
+  Cache-Control: public, max-age=604800
+
 /fonts/*
   Cache-Control: public, max-age=604800
 
