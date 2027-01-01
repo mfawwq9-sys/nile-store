@@ -3,10 +3,10 @@
 (function () {
   // ---------- عارض اللقطات ----------
   var shots = [
-    { src: "assets-site/shot-home.jpg", cap: "الرئيسية" },
-    { src: "assets-site/shot-apps.jpg", cap: "التطبيقات" },
-    { src: "assets-site/shot-games.jpg", cap: "الألعاب" },
-    { src: "assets-site/shot-books.jpg", cap: "الكتب والروايات" }
+    { src: "img/real-home.webp", cap: "الرئيسية" },
+    { src: "img/real-games.webp", cap: "الألعاب" },
+    { src: "img/real-books.webp", cap: "الكتب والروايات" },
+    { src: "img/real-login.webp", cap: "تسجيل الدخول" }
   ];
   var box = document.getElementById("lightbox");
   var img = document.getElementById("lb-img");
@@ -76,7 +76,7 @@
       li.textContent = it.name + " ";
       var m = document.createElement("span");
       m.className = "m";
-      m.textContent = "· " + (it.category || "") + " · " + priceText(it.price_cents);
+      m.textContent = (it.category ? it.category + " · " : "") + priceText(it.price_cents);
       li.appendChild(m);
       ul.appendChild(li);
     });
